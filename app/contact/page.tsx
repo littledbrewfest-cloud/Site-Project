@@ -32,7 +32,7 @@ export default function ContactPage() {
     mainEntity: {
       "@type": "Organization",
       name: "The ARC Raiders Hub",
-      email: "contact@thearc-raiders.com",
+      email: "info.thearcraiders@gmail.com",
       url: siteUrl,
     },
   };
@@ -69,7 +69,7 @@ export default function ContactPage() {
               For article feedback, guide suggestions, and corrections:
             </p>
             <p className="text-xs font-mono font-bold text-amber-600 dark:text-amber-400 break-all">
-              editorial@thearc-raiders.com
+              info.thearcraiders@gmail.com
             </p>
           </div>
 
@@ -82,7 +82,7 @@ export default function ContactPage() {
               Found a new secret extraction spot or blueprint spawn:
             </p>
             <p className="text-xs font-mono font-bold text-orange-600 dark:text-orange-400 break-all">
-              tips@thearc-raiders.com
+              info.thearcraiders@gmail.com
             </p>
           </div>
 
@@ -95,7 +95,7 @@ export default function ContactPage() {
               For media requests, hardware reviews, and syndication:
             </p>
             <p className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 break-all">
-              press@thearc-raiders.com
+              info.thearcraiders@gmail.com
             </p>
           </div>
         </div>

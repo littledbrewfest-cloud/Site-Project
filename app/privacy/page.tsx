@@ -65,12 +65,12 @@ export default function PrivacyPage() {
 
         <h2 className="text-2xl font-black text-slate-900 dark:text-white mt-8 mb-4">4. GDPR &amp; CCPA Rights</h2>
         <p>
-          Under European GDPR and California CCPA regulations, you have the right to request access to, deletion of, or restriction on the processing of any personal data collected. If you wish to exercise these rights, please contact us at <a href="mailto:privacy@thearc-raiders.com">privacy@thearc-raiders.com</a>.
+          Under European GDPR and California CCPA regulations, you have the right to request access to, deletion of, or restriction on the processing of any personal data collected. If you wish to exercise these rights, please contact us at <a href="mailto:info.thearcraiders@gmail.com">info.thearcraiders@gmail.com</a>.
         </p>
 
         <h2 className="text-2xl font-black text-slate-900 dark:text-white mt-8 mb-4">5. Contact Information</h2>
         <p>
-          If you have questions regarding this Privacy Policy, please contact our data team via email at <strong>privacy@thearc-raiders.com</strong>.
+          If you have questions regarding this Privacy Policy, please contact our data team via email at <strong>info.thearcraiders@gmail.com</strong>.
         </p>
       </div>
     </div>

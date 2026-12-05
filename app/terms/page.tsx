@@ -62,7 +62,7 @@ export default function TermsPage() {
 
         <h2 className="text-2xl font-black text-slate-900 dark:text-white mt-8 mb-4">4. Inquiries &amp; Legal Notices</h2>
         <p>
-          For legal inquiries, intellectual property notices, or permission requests, please email <strong>legal@thearc-raiders.com</strong>.
+          For legal inquiries, intellectual property notices, or permission requests, please email <strong>info.thearcraiders@gmail.com</strong>.
         </p>
       </div>
     </div>
