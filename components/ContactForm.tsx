@@ -37,7 +37,7 @@ export default function ContactForm() {
     setErrorMessage("");
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -46,18 +46,15 @@ export default function ContactForm() {
         body: JSON.stringify({
           name: name.trim(),
           email: email.trim(),
-          _replyto: email.trim(),
           topic,
           message: message.trim(),
-          _subject: `[ARC Raiders Hub] ${topic} from ${name.trim()}`,
-          _template: "table",
-          _captcha: "false",
+          _honey: honeypot,
         }),
       });
 
       const data = await response.json().catch(() => null);
 
-      if (!response.ok || (data && data.success === "false")) {
+      if (!response.ok || !data?.success) {
         throw new Error(
           (data && data.message) || "Unable to send your message right now. Please try again."
         );
