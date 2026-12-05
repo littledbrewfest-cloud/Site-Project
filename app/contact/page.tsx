@@ -1,7 +1,8 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Mail, MessageSquare, ShieldCheck, Send } from "lucide-react";
+import { Mail, MessageSquare, ShieldCheck } from "lucide-react";
 import { getSiteUrl } from "@/lib/site-url";
+import ContactForm from "@/components/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact Us & Raider Tips Desk",
@@ -101,68 +102,7 @@ export default function ContactPage() {
         </div>
 
         {/* Contact Form Container */}
-        <div className="p-8 rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-md space-y-6">
-          <div className="space-y-1">
-            <h3 className="text-xl font-black text-slate-900 dark:text-white">
-              Send Us a Message
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-              Fill out the form below and our editorial staff will respond within 24 to 48 business hours.
-            </p>
-          </div>
-
-          <form className="space-y-4" onSubmit={undefined}>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Your Name</label>
-                <input
-                  type="text"
-                  placeholder="e.g. Raider Vanguard"
-                  required
-                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50"
-                />
-              </div>
-              <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Email Address</label>
-                <input
-                  type="email"
-                  placeholder="you@example.com"
-                  required
-                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50"
-                />
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Topic / Inquiry Type</label>
-              <select className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50">
-                <option>Guide Correction / Hotfix Update</option>
-                <option>Game Tip / Secret Spawn Discovery</option>
-                <option>General Question</option>
-                <option>Press / Media Inquiry</option>
-                <option>Advertising &amp; Sponsorship</option>
-              </select>
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-300">Message</label>
-              <textarea
-                rows={5}
-                placeholder="Describe your question, tip, or correction in detail..."
-                required
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50"
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-amber-500/20 transition-all"
-            >
-              <Send className="w-4 h-4" />
-              <span>Send Message</span>
-            </button>
-          </form>
-        </div>
+        <ContactForm />
       </div>
     </>
   );
