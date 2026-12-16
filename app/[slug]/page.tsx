@@ -17,7 +17,7 @@ import { DEFAULT_FALLBACK_IMAGE, categoryToSlug } from "@/lib/constants";
 import { getSiteUrl } from "@/lib/site-url";
 import { buildArticleSchemas } from "@/lib/seo-helpers";
 
-export const revalidate = 86400;
+export const dynamic = "force-static";
 
 export async function generateStaticParams() {
   const posts = await getSafePublishedPosts();

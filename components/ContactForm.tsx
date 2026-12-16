@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { Send, CheckCircle2 } from "lucide-react";
 
 const TARGET_EMAIL = "info.thearcraiders@gmail.com";
 
@@ -13,66 +13,23 @@ const TOPICS = [
   "Advertising & Sponsorship",
 ];
 
-type SubmitStatus = "idle" | "submitting" | "success" | "error";
-
 export default function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [topic, setTopic] = useState(TOPICS[0]);
   const [message, setMessage] = useState("");
-  const [honeypot, setHoneypot] = useState("");
-  const [status, setStatus] = useState<SubmitStatus>("idle");
-  const [errorMessage, setErrorMessage] = useState("");
+  const [submitted, setSubmitted] = useState(false);
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    // Silently ignore automated bot submissions caught by the honeypot field.
-    if (honeypot) {
-      setStatus("success");
-      return;
-    }
+    const subject = encodeURIComponent(`[ARC Raiders Hub] ${topic} from ${name.trim()}`);
+    const body = encodeURIComponent(
+      `Name: ${name.trim()}\nEmail: ${email.trim()}\nTopic: ${topic}\n\nMessage:\n${message.trim()}`
+    );
 
-    setStatus("submitting");
-    setErrorMessage("");
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          topic,
-          message: message.trim(),
-          _honey: honeypot,
-        }),
-      });
-
-      const data = await response.json().catch(() => null);
-
-      if (!response.ok || !data?.success) {
-        throw new Error(
-          (data && data.message) || "Unable to send your message right now. Please try again."
-        );
-      }
-
-      setStatus("success");
-      setName("");
-      setEmail("");
-      setTopic(TOPICS[0]);
-      setMessage("");
-    } catch (err) {
-      setStatus("error");
-      setErrorMessage(
-        err instanceof Error && err.message
-          ? err.message
-          : "Something went wrong while sending your message."
-      );
-    }
+    window.location.href = `mailto:${TARGET_EMAIL}?subject=${subject}&body=${body}`;
+    setSubmitted(true);
   }
 
   return (
@@ -86,27 +43,36 @@ export default function ContactForm() {
         </p>
       </div>
 
-      {status === "success" ? (
+      {submitted ? (
         <div className="p-6 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-4">
           <div className="flex items-start gap-3">
             <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
             <div className="space-y-1">
               <p className="text-sm font-bold text-slate-900 dark:text-white">
-                Message Sent Successfully!
+                Email Draft Ready!
               </p>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                Thank you for reaching out. Your inquiry has been sent to{" "}
-                <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400">
+                Your email app should open addressed to{" "}
+                <a
+                  href={`mailto:${TARGET_EMAIL}`}
+                  className="font-mono font-semibold text-emerald-700 dark:text-emerald-400 underline"
+                >
                   {TARGET_EMAIL}
-                </span>
-                .
+                </a>
+                . Hit send there or email us directly anytime.
               </p>
             </div>
           </div>
 
           <button
             type="button"
-            onClick={() => setStatus("idle")}
+            onClick={() => {
+              setSubmitted(false);
+              setName("");
+              setEmail("");
+              setTopic(TOPICS[0]);
+              setMessage("");
+            }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase tracking-wider transition-all"
           >
             Send Another Message
@@ -114,37 +80,6 @@ export default function ContactForm() {
         </div>
       ) : (
         <form className="space-y-4" onSubmit={handleSubmit}>
-          {/* Spam honeypot */}
-          <input
-            type="text"
-            name="_honey"
-            value={honeypot}
-            onChange={(e) => setHoneypot(e.target.value)}
-            tabIndex={-1}
-            autoComplete="off"
-            aria-hidden="true"
-            className="hidden"
-          />
-
-          {status === "error" && (
-            <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-start gap-3 text-xs sm:text-sm text-rose-700 dark:text-rose-300">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-              <div>
-                <p className="font-semibold">{errorMessage}</p>
-                <p className="mt-1">
-                  You can also email us directly at{" "}
-                  <a
-                    href={`mailto:${TARGET_EMAIL}`}
-                    className="font-mono font-bold underline"
-                  >
-                    {TARGET_EMAIL}
-                  </a>
-                  .
-                </p>
-              </div>
-            </div>
-          )}
-
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <label
@@ -161,8 +96,7 @@ export default function ContactForm() {
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Raider Vanguard"
                 required
-                disabled={status === "submitting"}
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 disabled:opacity-60"
+                className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50"
               />
             </div>
             <div className="space-y-1.5">
@@ -180,8 +114,7 @@ export default function ContactForm() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
                 required
-                disabled={status === "submitting"}
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 disabled:opacity-60"
+                className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50"
               />
             </div>
           </div>
@@ -198,8 +131,7 @@ export default function ContactForm() {
               name="topic"
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
-              disabled={status === "submitting"}
-              className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 disabled:opacity-60"
+              className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50"
             >
               {TOPICS.map((item) => (
                 <option key={item} value={item}>
@@ -224,27 +156,16 @@ export default function ContactForm() {
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Describe your question, tip, or correction in detail..."
               required
-              disabled={status === "submitting"}
-              className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 disabled:opacity-60"
+              className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50"
             />
           </div>
 
           <button
             type="submit"
-            disabled={status === "submitting"}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-amber-500/20 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-amber-500/20 transition-all"
           >
-            {status === "submitting" ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Sending...</span>
-              </>
-            ) : (
-              <>
-                <Send className="w-4 h-4" />
-                <span>Send Message</span>
-              </>
-            )}
+            <Send className="w-4 h-4" />
+            <span>Send Message</span>
           </button>
         </form>
       )}
